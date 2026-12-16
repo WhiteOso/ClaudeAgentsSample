@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Claude Code: ajustes personales de cada persona (no se comparten)
+.claude/settings.local.json
+
+# Claude Code: worktrees temporales de los agentes
+.claude/worktrees/
+
+# Historial de repartos de la app (datos locales)
+history.json

@@ -1,0 +1,9 @@
+Crea una app de terminal en Python, solo con la biblioteca estándar, para dividir una cuenta entre varias personas.
+
+Uso: python -m split_bill 60 Ana Luis Marta
+Salida: una línea por persona, por ejemplo "Ana: 20,00 €".
+
+Estructura:
+- split_bill/core.py: parse_amount(text) convierte "12,50" o "12.5" en céntimos (int); split(total, people) devuelve un dict con lo que paga cada persona; format_euros(cents) devuelve "12,50 €".
+- split_bill/cli.py con main(argv) y split_bill/__main__.py.
+- tests/ con unittest para core.py y cli.py.

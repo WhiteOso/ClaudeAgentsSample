@@ -4,6 +4,8 @@ Dec 16, 2026 · @Joaquin Calero
 
 Chuleta para seguir el curso paso a paso. Los ficheros completos (F1–F7) y las explicaciones están en la [guía del curso](Gu%C3%ADa%20del%20curso%20crea%20tu%20equipo%20de%20agentes%20de%20IA.md), y son copia de los del repositorio de ejemplo `ClaudeAgentsSample`. Probado con Claude Code 2.1.348.
 
+> **Python en Windows:** «Python 3» es la versión (probado con 3.14.6), no el comando. En Windows se usa `python` (o `py`); compruébalo con `python --version`. No uses `python3`: en Windows suele ser un acceso directo de Microsoft Store que responde «no se encontró Python». En Linux o macOS, usa `python3` si no existe `python`.
+
 ## 1. Preparación del proyecto
 
 1. Crea la carpeta `hello-agents` con `AGENTS.md` y `.gitignore` (guía del curso, anexo). Si además creas un `CLAUDE.md`, pon dentro la línea `@AGENTS.md`: Claude Code solo lee `AGENTS.md` por su cuenta cuando no hay `CLAUDE.md`.
@@ -59,7 +61,7 @@ Cuando termines, ejecuta python -m unittest.
 
 > **Esperado:** el contexto ronda el 7 % (unos 68.000 tokens). El commit incluye 9 archivos.
 >
-> Si en Windows el € sale como `�`, es la consola: arranca con `$env:PYTHONUTF8=1` (PowerShell) o `set PYTHONUTF8=1` (cmd). Si a partir del bloque 4 el deny de `settings.json` bloquea tu `!git commit`, haz el commit desde otra terminal.
+> Si en Windows el € sale como `�`, es la consola: arranca con `$env:PYTHONUTF8=1` (PowerShell) o `set PYTHONUTF8=1` (cmd). Con `!` el comando lo ejecutas tú: las reglas de `settings.json` solo frenan a Claude, así que tu `!git commit` funciona también a partir del bloque 4, aunque el agente lo tenga prohibido.
 
 ## 2. Primer agente: reviewer
 
@@ -109,7 +111,7 @@ Usa solo campos oficiales de cabecera (name, description, tools, model, color) y
 > **Esperado:** aparece `tester.md` con `model: haiku` y `color: yellow`. Claude avisa de que la instrucción por sí sola no impide escribir fuera de `tests/`.
 
 3. Sustituye `tester.md` por F3 (con el bloque `hooks`) y crea `.claude/hooks/tests_only.py` con F4 y `.claude/hooks/tests_only_bash.py` con F4b. Hacen falta los dos: con Bash libre, el tester podría cambiar la app con `sed -i` sin usar Edit.
-4. Prueba los hooks fuera de Claude, en una terminal (en Linux o macOS, `python3` si no existe `python`):
+4. Prueba los hooks fuera de Claude, en una terminal (en Windows, `python`; en Linux o macOS, `python3` si no existe `python`):
 
 ```bash
 echo '{"tool_input":{"file_path":"split_bill/core.py"}}' | python .claude/hooks/tests_only.py; echo $?

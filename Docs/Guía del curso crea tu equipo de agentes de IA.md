@@ -14,8 +14,10 @@ Guía basada en el taller en directo de MoureDev (Brais Moure) del 10/12/2026, �
 | Duración recomendada del curso | 3–4 h con práctica (teoría 30 min, práctica guiada 2 h, ejercicios 1 h) |
 | Herramienta principal | Claude Code (plan Pro o superior) |
 | Alternativas | OpenCode (modelos gratuitos) y Codex (incluido en ChatGPT Free y Go, con límites) |
-| Requisitos | Python 3, Git, una terminal y una carpeta vacía |
+| Requisitos | Python 3 (probado con 3.14.6), Git, una terminal y una carpeta vacía |
 | Proyecto práctico | Split Bill: app de terminal en Python para repartir una cuenta entre varias personas |
+
+> **Python 3 es la versión, no el comando.** En Windows el comando es `python` (o el lanzador `py`); compruébalo con `python --version`. No uses `python3` en Windows: aunque exista, suele ser un acceso directo de Microsoft Store que no ejecuta Python y responde «no se encontró Python». En Linux o macOS suele ser al revés: `python3`. Esta guía usa `python` en todos los comandos; si estás en Linux o macOS, cámbialo por `python3` donde haga falta.
 
 **Agenda**
 
@@ -85,7 +87,7 @@ El proyecto es deliberadamente mínimo: una app de consola que reparte un import
 5. Abre `claude`, acepta el aviso de confianza de **esta** carpeta y comprueba el modelo con `/model`. Es obligatorio: sin ese aviso aceptado, Claude Code se salta en silencio los hooks de los agentes del proyecto (el tester y el revisor funcionarían, pero sin sus restricciones). Tampoco basta con haber confiado en una carpeta padre, y en una sesión `claude -p` no se ejecutan nunca. El aviso solo queda en el log de depuración.
 6. Lanza el prompt inicial (anexo, P1).
 7. Prueba desde Claude Code con `!` (modo shell): `python -m split_bill 60 Ana Luis Marta` devuelve 20 € por persona.
-8. Haz el primer commit tú mismo. El agente tiene prohibido hacer commit o push (en `AGENTS.md` y, desde el bloque de permisos, también en `settings.json`). Con `!` el comando lo ejecutas tú, sin pasar por Claude; la documentación no aclara si el deny de `settings.json` también se aplica ahí. Si te lo bloquea, haz el commit desde otra terminal.
+8. Haz el primer commit tú mismo. El agente tiene prohibido hacer commit o push (en `AGENTS.md` y, desde el bloque de permisos, también en `settings.json`). Con `!` el comando lo ejecutas tú, sin pasar por Claude: las reglas de `settings.json` solo frenan a Claude, así que tu `!git commit` y tu `!git push` funcionan aunque el agente los tenga prohibidos (comprobado con Claude Code 2.1.348).
 
 **El error del céntimo (déjalo a propósito)**
 
@@ -168,7 +170,7 @@ No hace falta escribir los agentes a mano. Pídeselo a Claude Code con el prompt
 
 > Nota para impartir: el script del hook también se lo puedes pedir a la IA, pero revisa dos cosas: que bloquee con código 2 ante cualquier error y que cubra todos los caminos (Edit, Write y Bash). Lo importante es entender cuándo se ejecuta y qué devuelve. Haz commit al terminar el bloque.
 
-> Nota para impartir: los hooks se ejecutan con `python` (Windows). En Linux o macOS, si no existe `python`, cambia el comando por `python3`.
+> Nota para impartir: los hooks se ejecutan con `python`, que es el comando de Python 3 en Windows (no `python3`, que en Windows suele ser un acceso directo de Microsoft Store que no funciona). En Linux o macOS, si no existe `python`, cambia el comando de los hooks por `python3`.
 
 ## Orquestador y permisos (35 min)
 

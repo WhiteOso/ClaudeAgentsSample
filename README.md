@@ -9,7 +9,7 @@ Sirve como ejemplo para aprender a crear y usar subagentes. Las guías de `Docs/
 
 ## Requisitos
 
-- Python 3 (solo biblioteca estándar, sin dependencias).
+- Python 3 (solo biblioteca estándar, sin dependencias). Probado con Python 3.14.6 en Windows. «Python 3» es la versión, no el nombre del comando: ver [Python en Windows](#python-en-windows).
 - Git.
 - [Claude Code](https://code.claude.com/docs) para usar el equipo de agentes. Probado con la versión 2.1.348.
 
@@ -35,7 +35,19 @@ Tests:
 python -m unittest
 ```
 
-Usa `python3` en lugar de `python` si tu sistema lo necesita. En Windows, si el € sale como `�`, es la codificación de la consola: ejecuta `$env:PYTHONUTF8=1` (PowerShell) o `set PYTHONUTF8=1` (cmd) antes.
+En Windows, si el € sale como `�`, es la codificación de la consola: ejecuta `$env:PYTHONUTF8=1` (PowerShell) o `set PYTHONUTF8=1` (cmd) antes.
+
+### Python en Windows
+
+Todos los comandos de este repositorio usan `python`, porque así se llama Python 3 en Windows.
+
+| Sistema | Comando | Comprobación |
+| --- | --- | --- |
+| Windows | `python` (o el lanzador `py`) | `python --version` → `Python 3.14.6` |
+| Linux / macOS | normalmente `python3` | `python3 --version` |
+
+- En Windows **no uses `python3`**. Aunque el comando exista, suele ser un acceso directo de Microsoft Store que no ejecuta Python y responde «no se encontró Python; ejecutar sin argumentos para instalar desde el Microsoft Store…». Puedes desactivarlo en Configuración → Aplicaciones → Configuración avanzada de aplicaciones → Alias de ejecución de aplicaciones.
+- En Linux o macOS, donde a menudo solo existe `python3`, cambia `python` por `python3` en los comandos y en los hooks de `.claude/agents/tester.md` y `.claude/agents/reviewer.md`. Los permisos de `.claude/settings.json` y los hooks ya aceptan las dos formas.
 
 ## El equipo de agentes
 

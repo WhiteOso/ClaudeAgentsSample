@@ -17,7 +17,7 @@ python -m unittest tests.test_core              # one module
 python -m unittest tests.test_core.SplitTests.test_single_person   # one test
 ```
 
-Use `python3` instead of `python` where needed. No linter or build step.
+Developed on Windows with Python 3.14.6: the command is `python` (or `py`). Do not use `python3` on Windows: it is usually a Microsoft Store alias that does not run Python ("no se encontró Python"). On Linux/macOS use `python3` if `python` does not exist. No linter or build step.
 
 ## Rules
 
